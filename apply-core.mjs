@@ -339,7 +339,9 @@ if (!fs.existsSync(sdFile)) {
 		if (!idxText.includes(startAnchor)) { ok7 = false; out('[!!] index.js（x-topics）: 找不到 douyin start') }
 		else idxText = idxText.replace(startAnchor, startAnchor + '\n' + fs.readFileSync(path.join(patchDir, 'xtopics-start-extra.txt'), 'utf8').trimEnd())
 
-		const ctxAnchor = "\n\t\tif (persona.postHistory !== '') lines.push(applyMacros"
+		const ctxOld = "\n\t\tif (persona.postHistory !== '') lines.push(applyMacros"
+		const ctxNew = "\n\t\tif ((!hasStaticRules || String(persona.postHistory).includes('{{user}}')) && persona.postHistory !== '') {"
+		const ctxAnchor = idxText.includes(ctxNew) ? ctxNew : ctxOld
 		if (!idxText.includes(ctxAnchor)) { ok7 = false; out('[!!] index.js（x-topics）: 找不到 postHistory 上下文锚点') }
 		else idxText = idxText.replace(ctxAnchor, '\n' + fs.readFileSync(path.join(patchDir, 'xtopics-context.txt'), 'utf8').trimEnd() + ctxAnchor)
 

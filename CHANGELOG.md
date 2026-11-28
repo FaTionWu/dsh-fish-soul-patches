@@ -1,4 +1,6 @@
-# Unreleased — 2026-11-28
+# Unreleased — 2026-11-29
+
+- 适配 dsh-fish-soul 0.19.10（postHistory 锚点兼容新条件）；矩阵通过，备份 ID 20261128165840
 
 - 适配 dsh-fish-soul 0.19.6（与 0.19.4 锚点兼容）；矩阵通过，备份 ID 20261128082324
 
