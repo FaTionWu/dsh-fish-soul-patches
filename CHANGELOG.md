@@ -1,5 +1,7 @@
 # Unreleased — 2026-11-30
 
+- 连续性定时器去掉 unref：DSH 插件运行时下 followup/auto-continue 定时器到点不触发，保持引用后恢复
+
 - 适配 dsh-fish-soul 0.19.13（锚点与 0.19.10 兼容；连续性移植继续生效）；矩阵通过，备份 ID 20261129162607
 
 - 0.19.2+ 重新移植「没回音追问 / 二次追问 / 自动接话」：方法进 behavior mixin，sendReply 挂钩，用户发言撤销定时器
