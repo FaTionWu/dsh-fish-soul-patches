@@ -331,5 +331,28 @@
         "appliesTo":  "\u003e=0.19.2 \u003c0.20.0",
         "optional":  true,
         "rollback":  "恢复 lib/gateway-dispatch.js 的 sendReply 调用块"
+    },
+    {
+        "id":  "continuity-port",
+        "title":  "0.19.2+ 连续性移植",
+        "files":  [
+                      "lib/gateway.js",
+                      "lib/gateway-behavior.js",
+                      "lib/gateway-dispatch.js"
+                  ],
+        "markers":  [
+                        "armFollowUp(row)",
+                        "this.armFollowUp(row)",
+                        "this.cancelFollowUp?.(channelId)"
+                    ],
+        "requires":  [
+                         "settings-ui"
+                     ],
+        "conflicts":  [
+
+                      ],
+        "appliesTo":  "\u003e=0.19.2 \u003c0.20.0",
+        "optional":  true,
+        "rollback":  "恢复 gateway.js/gateway-behavior.js/gateway-dispatch.js"
     }
 ]
