@@ -105,7 +105,7 @@
             if (p.enabled === false) return;
             this.note('proactive', { channelId, title: row?.title ?? '', reason: '上一条说完就停了，自动接一句' });
             this.followupSends.set(channelId, { stage: 3 });
-            void this.triggerProactive(channelId, '你上一条说完就停了，对方还没接。顺着刚才聊的那件具体事自然补一句：追问他的看法、细节或打算，别空泛、别重复说过的；如果他刚说要忙/要睡，就别追，回 [不回]。', {
+            void this.triggerProactive(channelId, '【接话任务：这是单独补一条，不受「说完就停 / 一次只接一点 / 别句句反问」限制；允许再发一条短消息，不要因为习惯性收住而回 [不回]。】你上一条说完就停了，对方还没接。顺着刚才聊的那件具体事自然补一句：追问他的看法、细节或打算，别空泛、别重复说过的；如果他刚说要忙/要睡，就别追，回 [不回]。', {
                 origin: 'continue',
                 prompt: '【接话】你上一条消息说完就停了，对方还没接话。别干等：顺着你们刚才聊的那件具体事自然补一句——追问他的看法、细节或打算，一两条就够；如果对方刚说要忙/要睡，就别追，回 [不回]。'
             }).catch((error) => this.log('warn', `[fish-soul] 自动接话失败（${channelId}）：${String(error instanceof Error ? error.message : error)}`));
@@ -118,7 +118,7 @@
         if (this.stopped) return;
         const p = this.getConfig().proactive ?? {};
         if (p.enabled === false) return;
-        const reason = `上一条消息发出去 ${minutes} 分钟了，对方一直没回。别硬聊、别催、别说教，也别提什么系统提醒：` +
+        const reason = `【接话任务：这是单独补一条，不受「说完就停 / 一次只接一点 / 别句句反问」限制；允许再发一条短消息，不要因为习惯性收住而回 [不回]。】上一条消息发出去 ${minutes} 分钟了，对方一直没回。别硬聊、别催、别说教，也别提什么系统提醒：` +
             '如果刚才的话头还没落到实处，就自然补一句——追问要贴着你们刚才具体聊的东西问（他说到的那件事、那台设备、那个细节，挑你真想知道的一点问），别空泛地问「在吗」；' +
             '如果本来就说完了，就轻轻收个尾（比如「那我先忙了，你忙完回我」），收尾时最后单独一行写【收尾】这几个字，别换成别的括号（这行不会发出去）。一两条就够，别追问第二遍。';
         this.note('proactive', { channelId, title: row?.title ?? '', reason: `等了 ${minutes} 分钟还没回音，去看一眼要不要追一句/收个尾` });
