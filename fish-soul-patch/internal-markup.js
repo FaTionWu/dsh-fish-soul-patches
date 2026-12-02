@@ -22,6 +22,7 @@ export function stripInternalMarkup(text) {
 	s = s.replace(/<\/?\s*[|｜]{1,2}\s*[^<>|｜]{0,40}\s*[|｜]{1,2}\s*>/g, '');
 	// 常见工具调用 XML（模型偶尔当正文写出来）
 	s = s.replace(/<\/?(?:tool_call|function_calls?|invoke|parameter|tool_result)\b[^>]*>/gi, '');
+	s = s.replace(/[【〔\[［（(｛{]\s*收\s*尾\s*[】〕\]］）)｝}]/gu, '');
 	s = s.replace(/^\s*\[(不回|沉默|skip)\]\s*$/gim, '');
 	return s.replace(/\n{3,}/g, '\n\n').trim();
 }

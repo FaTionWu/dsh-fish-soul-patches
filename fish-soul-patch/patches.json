@@ -354,5 +354,25 @@
         "appliesTo":  "\u003e=0.19.2 \u003c0.20.0",
         "optional":  true,
         "rollback":  "恢复 gateway.js/gateway-behavior.js/gateway-dispatch.js"
+    },
+    {
+        "id":  "closing-variants",
+        "title":  "收尾标记变体剥离",
+        "files":  [
+                      "lib/gateway-util.js",
+                      "lib/internal-markup.js"
+                  ],
+        "markers":  [
+                        "CLOSING_RE"
+                    ],
+        "requires":  [
+                         "internal-markup"
+                     ],
+        "conflicts":  [
+
+                      ],
+        "appliesTo":  "\u003e=0.19.2 \u003c0.20.0",
+        "optional":  true,
+        "rollback":  "恢复 lib/gateway-util.js"
     }
 ]
