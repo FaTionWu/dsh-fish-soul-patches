@@ -3,10 +3,11 @@
         "id":  "persona-continuity",
         "title":  "连续对话提示词",
         "files":  [
-                      "lib/persona.js"
+                      "lib/persona.js",
+                      "lib/prompts.js"
                   ],
         "markers":  [
-                        "没说完，就在这一轮里空一行接着写完"
+                        "你只知道对方说过的和你看到的"
                     ],
         "requires":  [
 

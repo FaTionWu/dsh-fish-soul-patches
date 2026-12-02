@@ -56,7 +56,22 @@ const personaOld =
 const personaNew =
 	"'被问心里怎么想，可以一次只说一点，但没说完的下一条接着讲，别把话掐断。你只知道对方说过的和你看到的，可以猜错、会错意。' +\n" +
 	"\t'对方的话含含糊糊、明显没讲完、或者主动递了话头（比如「今天遇到点事」「你猜怎么着」）的时候，就顺着追问一句——问你真的想知道、又跟刚聊的那件具体事有关的细节（别泛泛问「在吗」「然后呢」），一轮最多问一次，别盘问、别查户口；对方已经说清楚、或者明显不想聊了，就收住，别硬找问题。想说的没说完，就在这一轮里空一行接着写完（会拆成几条连发），别写半截停住等对方回话，也别写成「我跟你说…」然后等他问。一个话题自然聊完时，顺着刚才聊的那件具体事反问一句（问他的看法、细节或打算），让话有下一句；没有可接的点就正常收住。词穷、说不清楚也正常。';"
-patch(path.join(lib, 'persona.js'), personaOld, personaNew, 'persona.js（追问/连续）')
+const personaPromptOld =
+	"'被问怎么想就按当下直说，不用故作高深、留一半或打太极；日常肯定、拒绝、道晚安就大白话直说，别端着装稳重。你只知道对方说过的和你看到的，可以猜错、会错意。话说完了就停，不用每条结尾都递个问题，也别用「对了」硬找话；词穷、说不清楚也正常。'"
+const personaPromptNew =
+	"'被问怎么想就按当下直说，不用故作高深、留一半或打太极；日常肯定、拒绝、道晚安就大白话直说，别端着装稳重。你只知道对方说过的和你看到的，可以猜错、会错意。话说完了就停，但没说完的下一条接着讲，别把话掐断；不用每条结尾都递个问题，也别用「对了」硬找话。' +\n" +
+	"\t'对方的话含含糊糊、明显没讲完、或者主动递了话头的时候，就顺着追问一句跟刚才那件具体事有关的细节，一轮最多问一次，别盘问；话题自然聊完时，也顺着具体事反问一句，让话有下一句；没有可接的点就正常收住。词穷、说不清楚也正常。'"
+let personaDone = false
+for (const rel of ['persona.js', 'prompts.js']) {
+	const file = path.join(lib, rel)
+	if (!fs.existsSync(file)) continue
+	let text = fs.readFileSync(file, 'utf8')
+	if (text.includes('没说完的下一条接着讲')) { out(`[ok] ${rel}（追问/连续）: 已经是补丁后的内容`); personaDone = true; continue }
+	const from = rel === 'persona.js' ? personaOld : personaPromptOld
+	const to = rel === 'persona.js' ? personaNew : personaPromptNew
+	if (text.includes(from)) { fs.writeFileSync(file, text.replace(from, to), 'utf8'); out(`[done] ${rel}（追问/连续）: 已打补丁`); personaDone = true }
+}
+if (!personaDone) { out('[!!] persona.js/prompts.js（追问/连续）: 找不到原句，插件可能改过这段，需要人工确认'); failed = true }
 
 // ── 2) 首条延迟 ────────────────────────────────────────────────────────
 patch(
@@ -424,10 +439,14 @@ if (!fs.existsSync(sdFile)) {
 		const compAnchor2 = '\t\t/** 上网查：DSH 自带的 web_search'
 		const startAnchor = '\t\t\treturn Group({ title: "上网查" },'
 		const endRe2 = /\t\t\t\tw\.enabled \? Row\(\{ title: "每天最多" \}, Num\(\{ min: 0, max: 500, value: perDay,[^\n]*: null\);/
+		const tail2 = 'saveDesktopAsMaster(v) }))));'
 		let ok8m = true
 		if (!mt.includes(compAnchor2)) { ok8m = false; out('[!!] client.models.js（X 话题 UI）: 找不到 Web 锚点') } else mt = mt.replace(compAnchor2, fs.readFileSync(path.join(patchDir, 'client-models-xtopics.txt'), 'utf8') + compAnchor2)
-		if (!mt.includes(startAnchor)) { ok8m = false; out('[!!] client.models.js（X 话题 UI）: 找不到 return Group 锚点') } else mt = mt.replace(startAnchor, '\t\t\treturn h(react.Fragment, null, Group({ title: "上网查" },')
-		if (!endRe2.test(mt)) { ok8m = false; out('[!!] client.models.js（X 话题 UI）: 找不到每天最多锚点') } else mt = mt.replace(endRe2, (m) => m.replace(/ : null\);$/, ' : null), h(XTopicsPane, { api, notify, ui }));'))
+		if (mt.includes(startAnchor)) mt = mt.replace(startAnchor, '\t\t\treturn h(react.Fragment, null, Group({ title: "上网查" },')
+		else if (!mt.includes('return h(react.Fragment, null,')) { ok8m = false; out('[!!] client.models.js（X 话题 UI）: 找不到 return Group 锚点') }
+		if (mt.includes(tail2)) mt = mt.replace(tail2, 'saveDesktopAsMaster(v) }))), h(XTopicsPane, { api, notify, ui }));')
+		else if (endRe2.test(mt)) mt = mt.replace(endRe2, (m) => m.replace(/ : null\);$/, ' : null), h(XTopicsPane, { api, notify, ui }));'))
+		else { ok8m = false; out('[!!] client.models.js（X 话题 UI）: 找不到 Web 结束锚点') }
 		if (ok8m) { fs.writeFileSync(modelsFile2, mt, 'utf8'); out('[done] client.models.js（X 话题 UI）: 已打补丁') } else failed = true
 	}
 }

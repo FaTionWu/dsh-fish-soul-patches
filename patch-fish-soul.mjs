@@ -333,7 +333,7 @@ function checkSyntax(meta) {
   for (const rel of files) {
     const abs = path.join(pluginDir, rel)
     if (!exists(abs)) {
-      if (rel.endsWith('index-tools.js')) warn(`旧版本没有 ${rel}，跳过语法检查`)
+      if (rel.endsWith('index-tools.js') || rel.endsWith('prompts.js')) warn(`旧版本没有 ${rel}，跳过语法检查`)
       else bad(`缺文件：${rel}`)
       continue
     }

@@ -120,7 +120,7 @@ function testVersion(version) {
 		fs.mkdirSync(path.join(driftProfile, 'node_modules'), { recursive: true })
 		fs.renameSync(driftPlugin, path.join(driftProfile, 'node_modules', 'dsh-fish-soul'))
 		const driftLib = path.join(driftProfile, 'node_modules', 'dsh-fish-soul', 'lib')
-		const persona = path.join(driftLib, 'persona.js')
+		const persona = path.join(driftLib, fs.existsSync(path.join(driftLib, 'prompts.js')) ? 'prompts.js' : 'persona.js')
 		const text = fs.readFileSync(persona, 'utf8')
 		const mutated = text.replace('话说完了就停，不用每条结尾都递个问题', '（测试：锚点被上游改写）')
 		if (mutated === text) throw new Error('漂移测试找不到 persona 锚点')
