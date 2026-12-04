@@ -440,11 +440,13 @@ if (!fs.existsSync(sdFile)) {
 		const startAnchor = '\t\t\treturn Group({ title: "上网查" },'
 		const endRe2 = /\t\t\t\tw\.enabled \? Row\(\{ title: "每天最多" \}, Num\(\{ min: 0, max: 500, value: perDay,[^\n]*: null\);/
 		const tail2 = 'saveDesktopAsMaster(v) }))));'
+		const tailPet = 'data.desktopPet?.hasToken ? Button({ onClick: () => petTokenAction("revoke") }, "撤销") : null)));'
 		let ok8m = true
 		if (!mt.includes(compAnchor2)) { ok8m = false; out('[!!] client.models.js（X 话题 UI）: 找不到 Web 锚点') } else mt = mt.replace(compAnchor2, fs.readFileSync(path.join(patchDir, 'client-models-xtopics.txt'), 'utf8') + compAnchor2)
 		if (mt.includes(startAnchor)) mt = mt.replace(startAnchor, '\t\t\treturn h(react.Fragment, null, Group({ title: "上网查" },')
 		else if (!mt.includes('return h(react.Fragment, null,')) { ok8m = false; out('[!!] client.models.js（X 话题 UI）: 找不到 return Group 锚点') }
 		if (mt.includes(tail2)) mt = mt.replace(tail2, 'saveDesktopAsMaster(v) }))), h(XTopicsPane, { api, notify, ui }));')
+		else if (mt.includes(tailPet)) mt = mt.replace(tailPet, 'data.desktopPet?.hasToken ? Button({ onClick: () => petTokenAction("revoke") }, "撤销") : null)), h(XTopicsPane, { api, notify, ui }));')
 		else if (endRe2.test(mt)) mt = mt.replace(endRe2, (m) => m.replace(/ : null\);$/, ' : null), h(XTopicsPane, { api, notify, ui }));'))
 		else { ok8m = false; out('[!!] client.models.js（X 话题 UI）: 找不到 Web 结束锚点') }
 		if (ok8m) { fs.writeFileSync(modelsFile2, mt, 'utf8'); out('[done] client.models.js（X 话题 UI）: 已打补丁') } else failed = true

@@ -1,4 +1,6 @@
-# Unreleased — 2026-12-02
+# Unreleased — 2026-12-04
+
+- 适配 dsh-fish-soul 0.19.33（Web 设置页新增桌宠令牌行，X 话题面板锚点更新）；矩阵通过，备份 ID 20261204163230
 
 - 适配 dsh-fish-soul 0.19.25（prompts.js 承接 LIVED 提示词、Web 设置页改为 Fragment）；矩阵通过，备份 ID 20261202142819
 
