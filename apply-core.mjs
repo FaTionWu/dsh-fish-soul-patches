@@ -425,9 +425,13 @@ if (!fs.existsSync(sdFile)) {
 	else {
 		const endAnchor = 'Button({ key: "b", variant: "ghost", disabled: busy, onClick: () => pause(c) }, c.paused ? "恢复" : "暂停")] }))) : null));'
 		const endNew = 'Button({ key: "b", variant: "ghost", disabled: busy, onClick: () => pause(c) }, c.paused ? "恢复" : "暂停")] }))) : null), h(ContinuityPane, { api, notify }));'
+		const endAnchorNew = '\n\t\t\t\t\t})) : null),\n\t\t\t\tconfirmNode);'
+		const endNewNew = '\n\t\t\t\t\t})) : null),\n\t\t\t\t\th(ContinuityPane, { api, notify }),\n\t\t\t\tconfirmNode);'
 		const compAnchor = '\n\n\t\t/**\n\t\t * B站设置页'
 		let ok8c = true
-		if (!ct.includes(endAnchor)) { ok8c = false; out('[!!] client.js（连续对话 UI）: 找不到 ChannelPane 结尾') } else ct = ct.replace(endAnchor, endNew)
+		if (ct.includes(endAnchor)) ct = ct.replace(endAnchor, endNew)
+		else if (ct.includes(endAnchorNew)) ct = ct.replace(endAnchorNew, endNewNew)
+		else { ok8c = false; out('[!!] client.js（连续对话 UI）: 找不到 ChannelPane 结尾') }
 		if (!ct.includes(compAnchor)) { ok8c = false; out('[!!] client.js（连续对话 UI）: 找不到 B站 锚点') } else ct = ct.replace(compAnchor, '\n' + fs.readFileSync(path.join(patchDir, 'client-continuity.txt'), 'utf8').trimEnd() + compAnchor)
 		if (ok8c) { fs.writeFileSync(clientFile, ct, 'utf8'); out('[done] client.js（连续对话 UI）: 已打补丁') } else failed = true
 	}
@@ -440,13 +444,13 @@ if (!fs.existsSync(sdFile)) {
 		const startAnchor = '\t\t\treturn Group({ title: "上网查" },'
 		const endRe2 = /\t\t\t\tw\.enabled \? Row\(\{ title: "每天最多" \}, Num\(\{ min: 0, max: 500, value: perDay,[^\n]*: null\);/
 		const tail2 = 'saveDesktopAsMaster(v) }))));'
-		const tailPet = 'data.desktopPet?.hasToken ? Button({ onClick: () => petTokenAction("revoke") }, "撤销") : null)));'
+		const tailPet = 'data.desktopPet?.hasToken ? Button({ disabled: busy, onClick: () => petTokenAction("revoke") }, "撤销") : null)));'
 		let ok8m = true
 		if (!mt.includes(compAnchor2)) { ok8m = false; out('[!!] client.models.js（X 话题 UI）: 找不到 Web 锚点') } else mt = mt.replace(compAnchor2, fs.readFileSync(path.join(patchDir, 'client-models-xtopics.txt'), 'utf8') + compAnchor2)
 		if (mt.includes(startAnchor)) mt = mt.replace(startAnchor, '\t\t\treturn h(react.Fragment, null, Group({ title: "上网查" },')
 		else if (!mt.includes('return h(react.Fragment, null,')) { ok8m = false; out('[!!] client.models.js（X 话题 UI）: 找不到 return Group 锚点') }
 		if (mt.includes(tail2)) mt = mt.replace(tail2, 'saveDesktopAsMaster(v) }))), h(XTopicsPane, { api, notify, ui }));')
-		else if (mt.includes(tailPet)) mt = mt.replace(tailPet, 'data.desktopPet?.hasToken ? Button({ onClick: () => petTokenAction("revoke") }, "撤销") : null)), h(XTopicsPane, { api, notify, ui }));')
+		else if (mt.includes(tailPet)) mt = mt.replace(tailPet, 'data.desktopPet?.hasToken ? Button({ disabled: busy, onClick: () => petTokenAction("revoke") }, "撤销") : null)), h(XTopicsPane, { api, notify, ui }));')
 		else if (endRe2.test(mt)) mt = mt.replace(endRe2, (m) => m.replace(/ : null\);$/, ' : null), h(XTopicsPane, { api, notify, ui }));'))
 		else { ok8m = false; out('[!!] client.models.js（X 话题 UI）: 找不到 Web 结束锚点') }
 		if (ok8m) { fs.writeFileSync(modelsFile2, mt, 'utf8'); out('[done] client.models.js（X 话题 UI）: 已打补丁') } else failed = true
