@@ -427,9 +427,12 @@ if (!fs.existsSync(sdFile)) {
 		const endNew = 'Button({ key: "b", variant: "ghost", disabled: busy, onClick: () => pause(c) }, c.paused ? "恢复" : "暂停")] }))) : null), h(ContinuityPane, { api, notify }));'
 		const endAnchorNew = '\n\t\t\t\t\t})) : null),\n\t\t\t\tconfirmNode);'
 		const endNewNew = '\n\t\t\t\t\t})) : null),\n\t\t\t\t\th(ContinuityPane, { api, notify }),\n\t\t\t\tconfirmNode);'
+		const endAnchor55 = ': null)) : null),\n\t\t\t\tconfirmNode);'
+		const endNew55 = ': null)) : null),\n\t\t\t\th(ContinuityPane, { api, notify }),\n\t\t\t\tconfirmNode);'
 		const compAnchor = '\n\n\t\t/**\n\t\t * B站设置页'
 		let ok8c = true
 		if (ct.includes(endAnchor)) ct = ct.replace(endAnchor, endNew)
+		else if (ct.includes(endAnchor55)) ct = ct.replace(endAnchor55, endNew55)
 		else if (ct.includes(endAnchorNew)) ct = ct.replace(endAnchorNew, endNewNew)
 		else { ok8c = false; out('[!!] client.js（连续对话 UI）: 找不到 ChannelPane 结尾') }
 		if (!ct.includes(compAnchor)) { ok8c = false; out('[!!] client.js（连续对话 UI）: 找不到 B站 锚点') } else ct = ct.replace(compAnchor, '\n' + fs.readFileSync(path.join(patchDir, 'client-continuity.txt'), 'utf8').trimEnd() + compAnchor)
